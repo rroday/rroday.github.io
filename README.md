@@ -25,7 +25,7 @@ Tables are read when a page builds, so after changing a CSV, save the page that 
 
 ## Update the live site
 
-- **In the browser:** open the same folder on GitHub, choose **Add file > Upload files**, drop in the changed files and commit. Upload each file into the folder it came from.
+- **In the browser:** open the same folder on GitHub, choose **Add file > Upload files**, drop in the changed files, and commit. Upload each file into the folder it came from.
 - **With Git in RStudio:** use the Git tab to commit and push.
 
 Don't upload the `_site` folder. That's the built preview.
@@ -60,7 +60,7 @@ Photos in `images/photos/teaching/` show under "Teaching and coding" on the port
 
 ## Add a species
 
-1. Add a row to `data/species.csv`. `zone` sets the color: `sky`, `surface`, `mid`, `blue`, `dim` or `deep`.
+1. Add a row to `data/species.csv`. `zone` sets the color: `sky`, `surface`, `mid`, `blue`, `dim`, or `deep`.
 2. Add a drawing named after the `id`, such as `images/species/puffin.svg`. There is already an unused `sturgeon.svg`.
 3. Copy a page in `research/`, name it after the `id`, and change the name inside `banner("...")`.
 4. Add the page to the Research menu in `_quarto.yml`, and its `id` to the list next to `@each $id in` in `styles.scss`.

@@ -15,13 +15,13 @@ banner("contaminants")
 ::: {.wrap}
 ## Forever chemicals and tire chemicals
 
-At the University of Texas Marine Science Institute I worked on PFAS, a large family of long-lasting synthetic chemicals. I extracted and measured them in marine samples with non-targeted LC-MS/MS, and helped run toxicity tests exposing red drum, southern flounder and fathead minnow to PFAS and to 6PPD-quinone, a compound that comes from tires.
+At the University of Texas Marine Science Institute I worked on PFAS, a large family of long-lasting synthetic chemicals. I extracted and measured them in marine samples with non-targeted LC-MS/MS, and helped run toxicity tests exposing red drum, southern flounder, and fathead minnow to PFAS and to 6PPD-quinone, a compound that comes from tires.
 
 I also helped set up mesocosms and take baseline water measurements at the IISD Experimental Lakes Area in northern Ontario, where I identified lake fish in the field.
 
 ## Red tide in Sarasota
 
-As an intern in the Ecotoxicology Program at Mote Marine Laboratory, I measured red tide toxins in water from Sarasota County beaches and studied how well algaecides remove red tide cells, toxins and metabolites.
+As an intern in the Ecotoxicology Program at Mote Marine Laboratory, I measured red tide toxins in water from Sarasota County beaches and studied how well algaecides remove red tide cells, toxins, and metabolites.
 
 ## Talks
 

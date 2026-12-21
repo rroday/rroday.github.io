@@ -46,7 +46,7 @@ show_html(
 ::: {}
 ## What I’m doing now
 
-I’m a PhD fellow at the Norwegian Institute for Nature Research (NINA) and UiT The Arctic University of Norway, and a Fulbright grantee. I study how seabird communities respond as the Arctic warms, using field observations, spatial data and models in R.
+I’m a PhD fellow at the Norwegian Institute for Nature Research (NINA) and UiT The Arctic University of Norway, and a Fulbright grantee. I study how seabird communities respond as the Arctic warms, using field observations, spatial data, and models in R.
 
 Before this I spent 2025 at NOAA Fisheries as a Knauss Marine Policy Fellow, and earned a master’s at the University of Delaware following tagged American shad past a former dam.
 

@@ -63,7 +63,7 @@ Sep 2026 to Aug 2029
 ::: {.what}
 **PhD Fellow (stipendiat)**, Norwegian Institute for Nature Research, Tromsø
 
-Climate-driven range shifts in Arctic birds, using movement ecology, ecological modeling and trophic approaches.
+Climate-driven range shifts in Arctic birds, using movement ecology, ecological modeling, and trophic approaches.
 :::
 :::
 
@@ -74,7 +74,7 @@ Oct 2024 to Aug 2026
 ::: {.what}
 **Fish Biologist**, Inter-Fluve
 
-Fish passage, habitat restoration and dam removal projects. Biological Assessments for ESA section 7 consultation, sturgeon telemetry analysis, land and depth of refusal surveying.
+Fish passage, habitat restoration, and dam removal projects. Biological Assessments for ESA section 7 consultation, sturgeon telemetry analysis, and land and depth of refusal surveying.
 :::
 :::
 
@@ -245,7 +245,7 @@ Vice President (2024 to 2025) and Committee Chair (2023 to 2024).
 ::: {.what}
 **Earth, Ocean, and Environment Club**, Co-President
 
-Led a board of six and organized shoreline restoration, horseshoe crab surveys, planting and clean-ups for more than 40 students. Earlier, as Sustainability Chair, established a campus Earth Day celebration.
+Led a board of six and organized shoreline restoration, horseshoe crab surveys, planting, and clean-ups for more than 40 students. Earlier, as Sustainability Chair, established a campus Earth Day celebration.
 :::
 :::
 
@@ -254,7 +254,7 @@ Led a board of six and organized shoreline restoration, horseshoe crab surveys, 
 2019 to 2021
 :::
 ::: {.what}
-**EnvironMentor**, College of Earth, Ocean and Environment
+**EnvironMentor**, College of Earth, Ocean, and Environment
 
 Tutored marine science students and supported community events.
 :::
@@ -271,7 +271,7 @@ Helped first-year students settle in.
 :::
 :::
 
-## Honors, awards and grants
+## Honors, awards, and grants
 
 | | |
 |---|---|

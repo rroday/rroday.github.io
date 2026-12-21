@@ -10,7 +10,7 @@ source(if (file.exists("R/site.R")) "R/site.R" else "../R/site.R")
 
 ```{r}
 page_header("Scientific communication portfolio",
-  "Research only helps if it reaches people. Here is my writing, teaching, editing and public outreach, plus interviews about my work.")
+  "Research only helps if it reaches people. Here is my writing, teaching, editing, and public outreach, plus interviews about my work.")
 ```
 
 ::: {.wrap}
@@ -111,7 +111,7 @@ Talked with visitors about the animals I was caring for.
 ::: {.what}
 **Long Island Aquarium, Aquarist Intern**
 
-Gave talks to guests, and handled and fed marine animals, reptiles and birds.
+Gave talks to guests, and handled and fed marine animals, reptiles, and birds.
 :::
 :::
 
