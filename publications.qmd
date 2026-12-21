@@ -1,0 +1,36 @@
+---
+pagetitle: "Publications and talks"
+page-layout: custom
+---
+
+```{r}
+#| include: false
+source(if (file.exists("R/site.R")) "R/site.R" else "../R/site.R")
+```
+
+```{r}
+page_header("Publications and talks", "The animal beside each entry links to the research behind it.")
+```
+
+::: {.wrap}
+## Published
+
+```{r}
+publications(status = "Published")
+```
+
+## In progress
+
+```{r}
+publications(status = c("Submitted", "In review", "In preparation"))
+```
+
+## Talks
+
+```{r}
+talks()
+```
+:::
+
+::: {.page-end}
+:::

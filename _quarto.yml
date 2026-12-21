@@ -1,0 +1,66 @@
+project:
+  type: website
+  output-dir: _site
+  resources:
+    - images/**
+    - files/**
+
+# Every page runs its R code fresh each time the site is built.
+execute:
+  echo: false
+  warning: false
+  message: false
+  freeze: false
+
+website:
+  title: "Rachel Roday"
+  description: "Marine ecologist studying how marine animals respond to a changing ocean, from Arctic seabirds to sharks."
+  favicon: images/species/seabirds.svg
+  image: images/social-card.png
+
+  site-url: https://rroday.github.io
+  search: false
+  navbar:
+    background: "#f3f7f7"
+    foreground: "#0f3b47"
+    collapse-below: xl
+    left:
+      - text: Research
+        menu:
+          - text: All research
+            href: research/index.qmd
+          - text: Arctic seabirds
+            href: research/seabirds.qmd
+          - text: Shad and river fish
+            href: research/shad.qmd
+          - text: Recreational catch
+            href: research/recreational.qmd
+          - text: Fish and contaminants
+            href: research/contaminants.qmd
+          - text: Zooplankton
+            href: research/zooplankton.qmd
+          - text: Sharks and skates
+            href: research/sharks.qmd
+      - text: Publications and talks
+        href: publications.qmd
+      - text: Scientific communication portfolio
+        href: scicomm.qmd
+      - text: CV
+        href: cv.qmd
+      - text: About
+        href: about.qmd
+  page-footer:
+    background: "#0c3743"
+    left: |
+      Rachel E. Roday, Tromsø, Norway. [rroday@udel.edu](mailto:rroday@udel.edu)
+
+      This is a personal website, not an official site of the Fulbright Program or the U.S. Department of State. The views here are my own and do not represent the Fulbright Program, the U.S. Department of State, or any partner organization.
+
+format:
+  html:
+    theme: [default, styles.scss]
+    toc: false
+    anchor-sections: false
+    link-external-newwindow: false
+    title-block-style: none
+    include-after-body: site.html

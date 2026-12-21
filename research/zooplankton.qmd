@@ -1,0 +1,32 @@
+---
+pagetitle: "Zooplankton"
+page-layout: custom
+---
+
+```{r}
+#| include: false
+source(if (file.exists("R/site.R")) "R/site.R" else "../R/site.R")
+```
+
+```{r}
+banner("zooplankton")
+```
+
+::: {.wrap}
+## Two weeks of polar night
+
+In January 2020 I joined a research cruise aboard the R/V *Helmer Hanssen* in Svalbard with UiT The Arctic University of Norway. The sun doesn’t rise there in January, so it’s a good place to ask what artificial light does to animals adapted to the dark.
+
+I studied how calanoid copepods and other zooplankton react to bursts of light, sorted *Calanus* by stage and sex for experiments, and helped with net deployments.
+
+## Testing a new tool
+
+Locomotor Activity Monitors were built to record daily rhythms. At the University of Delaware and on the cruise, I tested whether they could also capture one-off reactions to light, which would make it simpler to measure how zooplankton respond to light pollution.
+
+```{r}
+photos("zooplankton")
+```
+:::
+
+::: {.page-end}
+:::

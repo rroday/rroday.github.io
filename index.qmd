@@ -1,0 +1,79 @@
+---
+pagetitle: "Rachel Roday, marine ecologist"
+page-layout: custom
+---
+
+```{r}
+#| include: false
+source(if (file.exists("R/site.R")) "R/site.R" else "../R/site.R")
+```
+
+```{r}
+#| results: asis
+# ---- The home page scene. x/y place each animal on a computer, mx/my on a phone. ----
+dweller <- function(id, w, x, y, mx, my, deep = FALSE, extra = "") {
+  s <- one_species(id)
+  sprintf('<a class="dweller%s" href="research/%s.html" style="--w:%spx;--x:%s%%;--y:%spx;--mx:%s%%;--my:%spx">%s%s<span class="tag"><b>%s</b>%s</span></a>',
+          paste0(if (deep) " deep" else "", if (id == "seabirds") " on-ice" else ""), id, w, x, y, mx, my, critter(id), extra, s$name, s$years)
+}
+ping <- '<span class="ping" aria-hidden="true"><i></i><i></i></span>'
+show_html(
+  '<section class="column-scene">',
+  '<svg class="ice" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMin slice" aria-hidden="true">',
+  '<path d="M0 50H1440" stroke="#f3f7f7" stroke-width="3" opacity=".8"/>',
+  '<path d="M770 52L800 24L1010 18L1120 26L1210 50L1160 92L1080 112L1010 150L940 108L850 96Z" fill="#c3e0e3"/>',
+  '<path d="M770 52L800 24L1010 18L1120 26L1210 50Z" fill="#fbfdfd"/>',
+  '<path d="M1290 50L1316 34L1440 28V50ZM120 50L150 40L260 38L300 50Z" fill="#fbfdfd"/>',
+  '<path d="M1290 50H1440V92L1380 84ZM120 50H300L250 72L180 78Z" fill="#c3e0e3"/></svg>',
+  '<svg class="seafloor" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C240 10 420 80 700 52C980 24 1180 78 1440 34V110H0Z" fill="#8d8a79"/><path d="M0 84C300 50 520 100 820 78C1080 60 1260 98 1440 74V110H0Z" fill="#d8cdb8"/></svg>',
+  '<div class="scene-inner"><div class="scene-words"><h1>I’ve been working my way up the water column.</h1>',
+  '<p>I’m Rachel Roday, a marine ecologist in Tromsø, Norway. I started near the seafloor with sharks in 2019. These days I look up, at Arctic seabirds.</p>',
+  '<p>Dive in, or pick an animal to see the research.</p></div>',
+  '<div class="passerby" style="--w:170px;--x:60%;--y:92px;--mx:70%;--my:398px" aria-hidden="true">', critter("gull"), '</div>',
+  '<div class="passerby" style="--w:96px;--x:83%;--y:52px;--mx:18%;--my:440px" aria-hidden="true">', critter("gull"), '</div>',
+  dweller("seabirds",      128, 72, 326, 52, 482),
+  dweller("shad",          250,  6, 600,  6, 680, extra = ping),
+  dweller("recreational",  210, 60, 650, 52, 800),
+  dweller("contaminants",  225, 14, 885,  6, 985, TRUE),
+  dweller("zooplankton",   150, 66, 940, 56, 1090, TRUE),
+  dweller("sharks",        330, 22, 1090, 6, 1250, TRUE),
+  '<div class="passerby" style="--w:190px;--x:70%;--y:1232px;--mx:58%;--my:1450px" aria-hidden="true">', critter("skate"), '</div>',
+  '</div></section>')
+```
+
+::: {.wrap .home-section}
+::: {.two-col}
+::: {}
+## What I’m doing now
+
+I’m a PhD fellow at the Norwegian Institute for Nature Research (NINA) and UiT The Arctic University of Norway, and a Fulbright grantee. I study how seabird communities respond as the Arctic warms, using field observations, spatial data and models in R.
+
+Before this I spent 2025 at NOAA Fisheries as a Knauss Marine Policy Fellow, and earned a master’s at the University of Delaware following tagged American shad past a former dam.
+
+[More about me](about.qmd) or [see my CV](cv.qmd).
+:::
+
+::: {}
+## Latest papers
+
+```{r}
+publications(status = "Published", n = 2)
+```
+
+[All publications and talks](publications.qmd)
+:::
+:::
+:::
+
+::: {.wrap .home-section}
+## I also write and make things
+
+```{r}
+pieces("writing")
+```
+
+[See the scientific communication portfolio](scicomm.qmd)
+:::
+
+::: {.page-end}
+:::

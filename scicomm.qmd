@@ -1,0 +1,106 @@
+---
+pagetitle: "Scientific communication portfolio"
+page-layout: custom
+---
+
+```{r}
+#| include: false
+source(if (file.exists("R/site.R")) "R/site.R" else "../R/site.R")
+```
+
+```{r}
+page_header("Scientific communication portfolio",
+  "Research only helps if it reaches people. Here is my writing, editing and public outreach, plus interviews about my work.")
+```
+
+::: {.wrap}
+## Writing
+
+```{r}
+pieces("writing")
+```
+
+## Social media
+
+```{r}
+press("social")
+```
+
+## Editing and internal communication
+
+::: {.entry}
+::: {.when}
+2025
+:::
+::: {.what}
+**International fisheries science at NOAA Fisheries**
+
+Built R Shiny apps and Google Sites that explained international fisheries science inside the agency, reported headlines within the Office of Science and Technology, and curated monthly publications through the NOAA Library.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+2023 to 2024
+:::
+::: {.what}
+**NOAA Office of National Marine Sanctuaries, Communications Intern**
+
+Created media for the sanctuaries and edited submissions to the 2023 Get Into Your Sanctuary photo contest.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+2022
+:::
+::: {.what}
+**[Science and the Sea](https://www.scienceandthesea.org), Script Coordinator**
+
+Copy edited and fact-checked podcast scripts and magazine and newspaper pieces, and kept the website up to date.
+:::
+:::
+
+## Talking with the public
+
+::: {.entry}
+::: {.when}
+2018
+:::
+::: {.what}
+**Bronx Zoo, Children’s Zoo Seasonal Associate**
+
+Talked with visitors about the animals I was caring for.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+2017 to 2018
+:::
+::: {.what}
+**Long Island Aquarium, Aquarist Intern**
+
+Gave talks to guests, and handled and fed marine animals, reptiles and birds.
+:::
+:::
+
+## Video
+
+```{r}
+press("video")
+```
+
+## In the media
+
+```{r}
+press("press")
+```
+
+```{r}
+photos("scicomm", skip = read_table("scicomm")$image)
+```
+:::
+
+::: {.page-end}
+:::

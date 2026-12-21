@@ -1,0 +1,40 @@
+---
+pagetitle: "Recreational catch"
+page-layout: custom
+---
+
+```{r}
+#| include: false
+source(if (file.exists("R/site.R")) "R/site.R" else "../R/site.R")
+```
+
+```{r}
+banner("recreational")
+```
+
+::: {.wrap}
+## What anglers can tell us
+
+NOAA’s Marine Recreational Information Program has recorded recreational catches since 1981. My coauthors and I asked whether those records can show fish ranges shifting, and compared them with distributions from NOAA’s bottom trawl surveys.
+
+Black sea bass and summer flounder moved clearly north in fall, and the two data sources broadly agreed for both. Scup and winter flounder were murkier. Recreational data won’t replace trawl surveys, but it can add to them, especially for species that trawls catch poorly.
+
+## Papers
+
+```{r}
+publications("recreational")
+```
+
+## Talks
+
+```{r}
+talks("recreational")
+```
+
+```{r}
+photos("recreational")
+```
+:::
+
+::: {.page-end}
+:::

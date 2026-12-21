@@ -1,0 +1,24 @@
+---
+pagetitle: "Research"
+page-layout: custom
+---
+
+```{r}
+#| include: false
+source(if (file.exists("R/site.R")) "R/site.R" else "../R/site.R")
+```
+
+```{r}
+page_header("Research, from the sky down",
+  "My work runs from seabirds to the seafloor. The common thread is how marine animals respond when their environment changes: warmer water, a missing dam, a new chemical, a light in the dark.")
+```
+
+::: {.wrap}
+```{r}
+species_buttons()
+species_layers()
+```
+:::
+
+::: {.page-end}
+:::

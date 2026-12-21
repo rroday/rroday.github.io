@@ -1,0 +1,10 @@
+<script>
+// Species buttons on the research page
+document.querySelectorAll('.species-key button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var pick = b.dataset.species;
+    document.querySelectorAll('.species-key button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    document.querySelectorAll('.layer').forEach(function (l) { l.hidden = pick !== 'all' && l.dataset.species !== pick; });
+  });
+});
+</script>

@@ -1,0 +1,317 @@
+---
+pagetitle: "CV"
+page-layout: custom
+---
+
+```{r}
+#| include: false
+source(if (file.exists("R/site.R")) "R/site.R" else "../R/site.R")
+```
+
+```{r}
+page_header("Curriculum vitae", "")
+```
+
+<!-- To offer a PDF: put it in the files folder, then delete the arrows around the next line.
+::: {.wrap}
+[Download my CV (PDF)](files/Roday-CV.pdf)
+:::
+-->
+
+::: {.wrap .cv}
+## Education
+
+::: {.entry}
+::: {.when}
+2026 to 2029
+:::
+::: {.what}
+**PhD, Natural Sciences**, UiT The Arctic University of Norway, Tromsø
+
+Seabird community density in relation to a shifting Arctic landscape.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+2023 to 2025
+:::
+::: {.what}
+**MS, Marine Science**, University of Delaware, Lewes
+
+Adult American shad *Alosa sapidissima* habitat occupancy in the Delaware River Basin, USA. Frances Severance Award for best thesis.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+2017 to 2021
+:::
+::: {.what}
+**Honors BS, *cum laude***, University of Delaware, Newark
+
+Marine Science (Marine Biology) and Biological Sciences (Cellular and Molecular Biology and Genetics).
+:::
+:::
+
+## Research and professional experience
+
+::: {.entry}
+::: {.when}
+Sep 2026 to Aug 2029
+:::
+::: {.what}
+**PhD Fellow (stipendiat)**, Norwegian Institute for Nature Research, Tromsø
+
+Climate-driven range shifts in Arctic birds, using movement ecology, ecological modeling and trophic approaches.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+Oct 2024 to present
+:::
+::: {.what}
+**Fish Biologist**, Inter-Fluve
+
+Fish passage, habitat restoration and dam removal projects. Biological Assessments for ESA section 7 consultation, sturgeon telemetry analysis, land and depth of refusal surveying.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+Feb to Dec 2025
+:::
+::: {.what}
+**International Fisheries Science Specialist**, NOAA Fisheries, Silver Spring, Maryland
+
+John A. Knauss Marine Policy Fellow. Oversaw the Marine Scientific Research review process for incoming foreign vessels, organized US delegation meetings at the ICES and PICES annual meetings, and organized the 2025 bilateral meeting with Japan’s Fisheries Research and Education Agency in Yokohama. Panel reviewer for NOAA B-WET grants.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+Jan 2023 to Jan 2024
+:::
+::: {.what}
+**NSF Graduate Research Fellow**, University of Delaware, Lewes
+
+American shad distribution and habitat use from acoustic telemetry and seine surveys.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+Sep to Dec 2022
+:::
+::: {.what}
+**NSF Graduate Research Fellow**, Port Aransas, Texas
+
+Non-targeted analysis of PFAS in marine samples with LC-MS/MS.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+May to Aug 2022
+:::
+::: {.what}
+**Graduate Research Assistant**, University of Texas at Austin, Port Aransas
+
+LC50 toxicity tests with PFAS and 6PPD-quinone. Mesocosm setup at the IISD Experimental Lakes Area, Ontario.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+Nov 2020 to Feb 2021
+:::
+::: {.what}
+**Ecotoxicology Intern**, Mote Marine Laboratory, Sarasota, Florida
+
+Red tide toxins in beach water, and algaecides as a treatment.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+Aug 2019 to Sep 2020
+:::
+::: {.what}
+**Undergraduate Researcher**, University of Delaware
+
+Metabolic rate in clearnose skate, and light responses in Arctic zooplankton.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+Jun to Aug 2019
+:::
+::: {.what}
+**Summer Scholar**, University of Delaware, Lewes
+
+Oxygen sensors for tracking metabolic rate in sandbar sharks and smooth dogfish.
+:::
+:::
+
+## Research cruises and surveys
+
+::: {.entry}
+::: {.when}
+Jul 2025
+:::
+::: {.what}
+**Scallop Dredge Survey**, NOAA Northeast Fisheries Science Center
+
+
+:::
+:::
+
+::: {.entry}
+::: {.when}
+Jan 2020
+:::
+::: {.what}
+**Polar Night Cruise**, UiT The Arctic University of Norway, Svalbard
+
+Two weeks aboard the R/V *Helmer Hanssen*.
+:::
+:::
+
+## Teaching
+
+::: {.entry}
+::: {.when}
+Spring 2022
+:::
+::: {.what}
+**Marine Environmental Science**, Teaching Assistant, University of Texas at Austin
+
+Lectured, graded, and ran toxicology experiments on weekend field trips for 27 students.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+Fall 2021
+:::
+::: {.what}
+**Introduction to Oceanography**, Teaching Assistant, University of Texas at Austin
+
+Taught three weekly lab sections, 35 students in total.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+Fall 2021
+:::
+::: {.what}
+**Marine Science Seminar**, Grader, University of Texas at Austin
+
+Gave feedback on weekly science writing.
+:::
+:::
+
+## Leadership and service
+
+::: {.entry}
+::: {.when}
+2023 to 2025
+:::
+::: {.what}
+**American Fisheries Society, University of Delaware Subunit**
+
+Vice President (2024 to 2025) and Committee Chair (2023 to 2024).
+:::
+:::
+
+::: {.entry}
+::: {.when}
+2018 to 2021
+:::
+::: {.what}
+**Earth, Ocean, and Environment Club**, Co-President
+
+Led a board of six and organized shoreline restoration, horseshoe crab surveys, planting and clean-ups for more than 40 students. Earlier, as Sustainability Chair, established a campus Earth Day celebration.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+2019 to 2021
+:::
+::: {.what}
+**EnvironMentor**, College of Earth, Ocean and Environment
+
+Tutored marine science students and supported community events.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+2020 to 2021
+:::
+::: {.what}
+**Blue Hen Buddies**, Mentor
+
+Helped first-year students settle in.
+:::
+:::
+
+## Honors, awards and grants
+
+| | |
+|---|---|
+| US Fulbright Award | 220,000 NOK |
+| UD CEOE Frances Severance Award | Best thesis, 1,000 USD |
+| PICES NSF Travel Grant | 2,960 CAD |
+| ICES Early-Career Scientist Participation Fund | About 600 USD |
+| John A. Knauss Fellowship | 72,000 USD, plus 5,000 USD for professional development |
+| AFS Marine Fisheries Section Travel Award | 500 USD |
+| SMSP Graduate Student Travel Award | 400 USD |
+| UD Graduate College Travel Award | 1,500 USD |
+| AFS Bioengineering Section Taft Travel Award | 1,000 USD |
+| NANFA Conservation Research Grant | 2,000 USD |
+| Stavros Howe Memorial Grant | 1,426 USD |
+| ACT Network/MARACOOS Travel Award | 500 USD |
+| SWEP Graduate Student Scholarship | 3,000 USD |
+| George Burlew Scholarship, 2023 and 2024 | 1,000 USD and 500 USD |
+| Innovasea Student Offer Award | Discounted research supplies |
+| NEAMGLL Scholarship | 400 USD |
+| NSF Graduate Research Fellowship | 34,000 USD a year for three funding years |
+| Honors Enrichment Award | 2,166 USD for research in Norway |
+| UD Internship Grant | 1,144 USD |
+| UD Trustee Scholarship | 11,000 USD a year |
+| Dean’s List | Eight of eight semesters |
+
+## Skills
+
+| | |
+|---|---|
+| Programming | R, Python, LaTeX |
+| Software | ArcGIS, ImageJ, Tracker, JMP, SigmaPlot, Pyro Oxygen Logger, MS Office |
+| Field and animal work | Acoustic tagging (gastric), shark and skate handling, zooplankton sampling, freshwater fish identification, FLUPSY aquaculture maintenance |
+| Lab | LC-MS/MS, solid phase extraction, PCR, gel electrophoresis, plasmid preparation, ligation, transformation |
+| Diving | Open Water (2014), Advanced Open Water (2019), Stress and Rescue (2022) |
+| Safety | CPR and First Aid, Emergency Oxygen Provider (2022) |
+| Boating | Delaware (2019) and Texas (2022) boating and water safety courses |
+| Teaching | Advanced Teaching Certificate (2022) |
+
+## Professional societies
+
+| | |
+|---|---|
+| American Fisheries Society | 2024 to present |
+| AFS Potomac Chapter | 2025 to present |
+| North American Native Fishes Association | 2024 to 2025 |
+| AFS Mid-Atlantic Chapter | 2023 to 2025 |
+| Society of Women Environmental Professionals | 2023 to 2024 |
+| Society of Environmental Toxicology and Chemistry | 2021 to 2023 |
+
+References are available on request.
+:::
+
+::: {.page-end}
+:::

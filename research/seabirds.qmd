@@ -1,0 +1,34 @@
+---
+pagetitle: "Arctic seabirds"
+page-layout: custom
+---
+
+```{r}
+#| include: false
+source(if (file.exists("R/site.R")) "R/site.R" else "../R/site.R")
+```
+
+```{r}
+banner("seabirds")
+```
+
+::: {.wrap}
+## The question
+
+The Arctic is changing quickly, and seabirds sit near the top of its food web. My PhD asks how seabird community density relates to that shifting landscape, and what climate-driven range shifts mean for Arctic ecosystems and the people who manage them.
+
+## How I’m working on it
+
+I combine movement ecology, ecological modeling and trophic approaches, using field observations together with spatial data. The work is based at NINA in Tromsø, with the degree at UiT The Arctic University of Norway, and runs from 2026 to 2029.
+
+::: {.quiet}
+Results will appear here as chapters are published.
+:::
+
+```{r}
+photos("seabirds")
+```
+:::
+
+::: {.page-end}
+:::

@@ -1,0 +1,45 @@
+---
+pagetitle: "About"
+page-layout: custom
+---
+
+```{r}
+#| include: false
+source(if (file.exists("R/site.R")) "R/site.R" else "../R/site.R")
+```
+
+```{r}
+page_header("Hi, I’m Rachel")
+```
+
+::: {.wrap .home-section}
+::: {.two-col}
+::: {}
+```{r}
+# Add a portrait: put a photo in images/photos/about/ and it appears here.
+photos("about")
+if (!length(list.files(root("images/photos/about"), pattern = "\\.(jpe?g|png|webp)$", ignore.case = TRUE)))
+  show_html('<div style="max-width:250px;margin:0 auto">', critter("seabirds", FALSE), "</div>")
+```
+:::
+
+::: {}
+I’m a marine ecologist interested in what animals do when their environment changes, and in getting that knowledge to the people who can use it.
+
+I studied marine science and biology at the University of Delaware, and joined my first Arctic cruise as an undergraduate. Since then I’ve measured shark metabolism, tested beach water for red tide toxins, tagged shad, and worked on international fisheries science at NOAA. In 2026 I moved to Tromsø for a PhD on Arctic seabirds.
+
+I work mostly in R. I’m also a certified rescue diver.
+
+## Get in touch
+
+Email me at [rroday@udel.edu](mailto:rroday@udel.edu).
+
+<!-- To add profiles, replace the addresses and delete the arrows around this block.
+[Google Scholar](https://scholar.google.com/...), [ORCID](https://orcid.org/...), [GitHub](https://github.com/...), [LinkedIn](https://www.linkedin.com/in/...)
+-->
+:::
+:::
+:::
+
+::: {.page-end}
+:::

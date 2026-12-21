@@ -1,0 +1,44 @@
+---
+pagetitle: "Shad and river fish"
+page-layout: custom
+---
+
+```{r}
+#| include: false
+source(if (file.exists("R/site.R")) "R/site.R" else "../R/site.R")
+```
+
+```{r}
+banner("shad")
+```
+
+::: {.wrap}
+## After the dam
+
+In 2019 Delaware removed the first barrier to migratory fish on the Brandywine River. For my master’s I used acoustic tags to see whether adult American shad would use the reopened water.
+
+They did. In our 2024 paper, tagged shad used historic habitat above the old dam site. My thesis went further into where shad spend their time across the Delaware River Basin and which environmental conditions they respond to. I also ran weekly seine surveys in freshwater rivers to estimate how many juvenile migratory fish were there.
+
+## Fish passage at Inter-Fluve
+
+As a fish biologist at Inter-Fluve I support fish passage and dam removal projects: habitat assessment, design and feasibility studies, sediment modeling for its effects on fish, Biological Assessments under the Endangered Species Act, and analysis of sturgeon telemetry near hydroelectric dams and locks.
+
+## Papers
+
+```{r}
+publications("shad")
+```
+
+## Talks
+
+```{r}
+talks("shad")
+```
+
+```{r}
+photos("shad")
+```
+:::
+
+::: {.page-end}
+:::

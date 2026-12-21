@@ -1,0 +1,38 @@
+---
+pagetitle: "Sharks and skates"
+page-layout: custom
+---
+
+```{r}
+#| include: false
+source(if (file.exists("R/site.R")) "R/site.R" else "../R/site.R")
+```
+
+```{r}
+banner("sharks")
+```
+
+::: {.wrap}
+## Reading a shark’s metabolism
+
+Metabolic rate tells you how much energy an animal needs, but it’s hard to measure outside a tank. As a Summer Scholar at the University of Delaware I tested whether small oxygen sensors could track it in sandbar sharks and smooth dogfish, as a step toward a tag that could do the same job in the wild.
+
+We caught the animals by otter trawl and longline and ran the trials in a flow-through respirometer. I fed them daily and looked after their 2,000 gallon tank.
+
+## Then a skate
+
+I continued the work with clearnose skates, using oxygen sensors placed at the gills alongside flow-through respirometry.
+
+## Talks
+
+```{r}
+talks("sharks")
+```
+
+```{r}
+photos("sharks")
+```
+:::
+
+::: {.page-end}
+:::
