@@ -9,7 +9,7 @@ source(if (file.exists("R/site.R")) "R/site.R" else "../R/site.R")
 ```
 
 ```{r}
-page_header("Publications and talks", "The animal beside each entry links to the research behind it.")
+page_header("Publications and talks", "The animal beside each entry links to the work behind it.")
 ```
 
 ::: {.wrap}

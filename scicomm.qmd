@@ -10,7 +10,7 @@ source(if (file.exists("R/site.R")) "R/site.R" else "../R/site.R")
 
 ```{r}
 page_header("Scientific communication portfolio",
-  "Research only helps if it reaches people. Here is my writing, editing and public outreach, plus interviews about my work.")
+  "Research only helps if it reaches people. Here is my writing, teaching, editing and public outreach, plus interviews about my work.")
 ```
 
 ::: {.wrap}
@@ -18,6 +18,36 @@ page_header("Scientific communication portfolio",
 
 ```{r}
 pieces("writing")
+```
+
+## Teaching and coding
+
+::: {.entry}
+::: {.when}
+2026
+:::
+::: {.what}
+**PECES: Programming in Earth Science Classrooms Educational Workshop, Boston**
+
+Led a session on using open NOAA fisheries data to teach R: less learning to code, more coding to learn. Participants chose their own question, worked through a real and slightly messy survey dataset, and talked about where their own students would get stuck. I’m now leading a paper from the workshop.
+
+[Slides](https://docs.google.com/presentation/d/10r4Xc-yfiQshg1YlWoulmvbfD1mmiQ0kPKAPwBCptT8/preview) and [lesson materials on GitHub](https://github.com/rroday/PECES_Workshop)
+:::
+:::
+
+::: {.entry}
+::: {.when}
+2021 to 2022
+:::
+::: {.what}
+**University of Texas at Austin, Teaching Assistant**
+
+Taught labs in Introduction to Oceanography and Marine Environmental Science, and gave feedback on student science writing. Earned an Advanced Teaching Certificate in 2022.
+:::
+:::
+
+```{r}
+photos("teaching")
 ```
 
 ## Social media

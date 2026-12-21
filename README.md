@@ -54,6 +54,8 @@ Drop photos into a folder in `images/photos/` and they appear on that page. The 
 
 For a picture on a portfolio tile, put it in `images/photos/scicomm/` and type its file name in the `image` column of `data/scicomm.csv`.
 
+Photos in `images/photos/teaching/` show under "Teaching and coding" on the portfolio page.
+
 ## Add a species
 
 1. Add a row to `data/species.csv`. `zone` sets the color: `sky`, `surface`, `mid`, `blue`, `dim` or `deep`.

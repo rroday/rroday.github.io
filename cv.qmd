@@ -183,6 +183,17 @@ Two weeks aboard the R/V *Helmer Hanssen*.
 
 ::: {.entry}
 ::: {.when}
+Jan 2026
+:::
+::: {.what}
+**PECES 2026**, Session Leader, Boston
+
+Led a session on teaching R with open NOAA fisheries data at the Programming in Earth Science Classrooms Educational Workshop.
+:::
+:::
+
+::: {.entry}
+::: {.when}
 Spring 2022
 :::
 ::: {.what}

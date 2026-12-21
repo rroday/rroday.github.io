@@ -88,7 +88,8 @@ species_layers <- function() {
 row_list <- function(d) {
   if (!nrow(d)) return(invisible())
   icon <- ifelse(d$species == "", "",
-                 sprintf('<a href="%sresearch/%s.html" aria-label="Research: %s">%s</a>', up(), d$species, d$species,
+                 sprintf('<a href="%s%s" aria-label="More about %s">%s</a>', up(),
+                         ifelse(d$species == "coding", "scicomm.html#teaching-and-coding", paste0("research/", d$species, ".html")), d$species,
                          vapply(d$species, function(i) if (i == "") "" else critter(i), "")))
   show_html('<ul class="rows">',
             paste0('<li><div class="icon">', icon, '</div><div><span class="t">', link(fmt(d$title), d$link),
