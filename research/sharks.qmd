@@ -19,8 +19,6 @@ Metabolic rate tells you how much energy an animal needs, but it’s hard to mea
 
 We caught the animals by otter trawl and longline and ran the trials in a flow-through respirometer. I fed them daily and looked after their 2,000 gallon tank.
 
-The sharks had names. [Jay, Wallyce, and Gary: a thrilling saga](https://docs.google.com/presentation/d/1S4mI8ssTUff-JexNA8Odl4RR5-a3P5hxF7Wj5twdZVk/preview) is an early lab update from that summer, working out why oxygen readings changed from one gill to the next.
-
 ## Then a skate
 
 I continued the work with clearnose skates, using oxygen sensors placed at the gills alongside flow-through respirometry.
