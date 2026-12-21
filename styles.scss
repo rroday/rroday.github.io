@@ -172,6 +172,7 @@ a:hover { text-decoration-thickness: 2px; }
 .photo-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 1.2rem; margin: 2.2rem 0 .6rem; }
 .photo-strip figure:only-child { max-width: 620px; grid-column: 1 / -1; }
 .photo-strip figure { margin: 0; }
+.two-col .photo-strip { margin-bottom: 2.6rem; }
 .photo-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
 .photo-strip figcaption { color: $stone; font-size: .9rem; margin-top: .4rem; }
 
