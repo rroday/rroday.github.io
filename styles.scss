@@ -168,6 +168,7 @@ a:hover { text-decoration-thickness: 2px; }
 .cv table td:first-child { width: 48%; font-weight: 600; color: $fjord; }
 
 // ---- photos ----
+.portrait { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
 .photo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 2.4rem 0 0; }
 .photo-strip figure { margin: 0; }
 .photo-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }

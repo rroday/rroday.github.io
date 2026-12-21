@@ -14,8 +14,8 @@ execute:
 
 website:
   title: "Rachel Roday"
-  description: "Marine ecologist studying how marine animals respond to a changing ocean, from Arctic seabirds to sharks."
-  favicon: images/species/seabirds.svg
+  description: "Fish biologist and marine ecologist studying how marine animals respond to a changing ocean, from Arctic seabirds to sharks."
+  favicon: images/favicon.png
   image: images/social-card.png
 
   site-url: https://rroday.github.io

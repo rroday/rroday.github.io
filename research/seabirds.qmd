@@ -13,16 +13,67 @@ banner("seabirds")
 ```
 
 ::: {.wrap}
-## The question
+## The big picture
 
-The Arctic is changing quickly, and seabirds sit near the top of its food web. My PhD asks how seabird community density relates to that shifting landscape, and what climate-driven range shifts mean for Arctic ecosystems and the people who manage them.
+I came to seabirds from fish, and the questions carry over: where do animals go, what are they eating, and what happens when their habitat changes underneath them? My PhD asks those questions of Arctic seabirds, from their breeding colonies to the ice edge.
 
-## How I’m working on it
+It is linked to [Arctic Ocean 2050](https://en.uit.no/arcticocean2050) (Polhavet 2050), a ten-year Norwegian research program on the present and future of the Arctic Ocean. I’m based at NINA in Tromsø, with the degree at UiT The Arctic University of Norway, from 2026 to 2029.
 
-I combine movement ecology, ecological modeling and trophic approaches, using field observations together with spatial data. The work is based at NINA in Tromsø, with the degree at UiT The Arctic University of Norway, and runs from 2026 to 2029.
+## Ongoing projects
 
-::: {.quiet}
-Results will appear here as chapters are published.
+::: {.entry}
+::: {.when}
+PhD chapter 1
+:::
+::: {.what}
+**Where are the High Arctic’s seabirds, and where aren’t we looking?**
+
+A circumpolar synthesis of what is known about High Arctic seabirds, both at their colonies and at sea through the year. It also maps the gaps: which regions, species, seasons and methods are missing.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+PhD chapter 2
+:::
+::: {.what}
+**How much do seabirds depend on sea ice?**
+
+How seabirds use the marginal ice zone, where pack ice meets open water, and polynyas, the areas of open water within the ice. I’m asking which species are most closely tied to these habitats, and what they stand to lose as the ice shrinks.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+PhD chapter 3
+:::
+::: {.what}
+**What are they eating?**
+
+Which prey support seabirds in different parts of the Arctic, and how changes lower in the food web could work their way up to the birds.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+PhD chapter 4
+:::
+::: {.what}
+**Who lives in a future Arctic Ocean?**
+
+Projections of seabird habitat for 2050 and 2100 under different climate scenarios. The aim is to find out which conditions matter most, from sea ice and temperature to productivity and prey, and which species are most vulnerable, including those already at the northern edge of their range.
+:::
+:::
+
+::: {.entry}
+::: {.when}
+Collaboration
+:::
+::: {.what}
+**A global review of seabird diets**
+
+A literature review of what seabirds eat worldwide, with colleagues from [SEATRACK](https://seatrack.net/about/).
+:::
 :::
 
 ```{r}

@@ -144,3 +144,10 @@ photos <- function(folder, skip = NULL) {
             sprintf('<figure><img src="%simages/photos/%s/%s" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>',
                     up(), folder, vapply(f, URLencode, ""), cap, cap), "</div>")
 }
+
+# The first photo in a folder, shown large with no caption
+portrait <- function(folder, alt) {
+  f <- list.files(root("images/photos", folder), pattern = "\\.(jpe?g|png|webp)$", ignore.case = TRUE)
+  if (!length(f)) return(invisible())
+  show_html('<img class="portrait" src="', up(), "images/photos/", folder, "/", URLencode(f[1]), '" alt="', alt, '">')
+}

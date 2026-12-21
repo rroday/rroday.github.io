@@ -1,5 +1,5 @@
 ---
-pagetitle: "Rachel Roday, marine ecologist"
+pagetitle: "Rachel Roday, fish biologist and marine ecologist"
 page-layout: custom
 ---
 
@@ -27,7 +27,7 @@ show_html(
   '<path d="M1290 50H1440V92L1380 84ZM120 50H300L250 72L180 78Z" fill="#c3e0e3"/></svg>',
   '<svg class="seafloor" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C240 10 420 80 700 52C980 24 1180 78 1440 34V110H0Z" fill="#8d8a79"/><path d="M0 84C300 50 520 100 820 78C1080 60 1260 98 1440 74V110H0Z" fill="#d8cdb8"/></svg>',
   '<div class="scene-inner"><div class="scene-words"><h1>I’ve been working my way up the water column.</h1>',
-  '<p>I’m Rachel Roday, a marine ecologist in Tromsø, Norway. I started near the seafloor with sharks in 2019. These days I look up, at Arctic seabirds.</p>',
+  '<p>I’m Rachel Roday, a fish biologist and marine ecologist in Tromsø, Norway. I started near the seafloor with sharks in 2019. These days I’m also looking up, at Arctic seabirds.</p>',
   '<p>Dive in, or pick an animal to see the research.</p></div>',
   '<div class="passerby" style="--w:170px;--x:60%;--y:92px;--mx:70%;--my:398px" aria-hidden="true">', critter("gull"), '</div>',
   '<div class="passerby" style="--w:96px;--x:83%;--y:52px;--mx:18%;--my:440px" aria-hidden="true">', critter("gull"), '</div>',
