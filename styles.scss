@@ -169,7 +169,8 @@ a:hover { text-decoration-thickness: 2px; }
 
 // ---- photos ----
 .portrait { display: block; width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 14px; }
-.photo-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 2.4rem 0 0; }
+.photo-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 1.2rem; margin: 2.2rem 0 .6rem; }
+.photo-strip figure:only-child { max-width: 620px; grid-column: 1 / -1; }
 .photo-strip figure { margin: 0; }
 .photo-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
 .photo-strip figcaption { color: $stone; font-size: .9rem; margin-top: .4rem; }

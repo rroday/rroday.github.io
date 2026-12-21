@@ -17,15 +17,16 @@ banner("zooplankton")
 
 In January 2020 I joined a research cruise aboard the R/V *Helmer Hanssen* in Svalbard with UiT The Arctic University of Norway. The sun doesn’t rise there in January, so it’s a good place to ask what artificial light does to animals adapted to the dark.
 
-I studied how calanoid copepods and other zooplankton react to bursts of light, sorted *Calanus* by stage and sex for experiments, and helped with net deployments.
+I studied how calanoid copepods and other zooplankton react to bursts of light, sorted *Calanus* by stage and sex for experiments, and helped with net deployments. The University of Delaware’s [UDaily](https://www.udel.edu/udaily/2020/march/undergraduate-student-arctic-research-explores/) wrote about the trip.
+
+```{r}
+photos("zooplankton")
+```
 
 ## Testing a new tool
 
 Locomotor Activity Monitors were built to record daily rhythms. At the University of Delaware and on the cruise, I tested whether they could also capture one-off reactions to light, which would make it simpler to measure how zooplankton respond to light pollution.
 
-```{r}
-photos("zooplankton")
-```
 :::
 
 ::: {.page-end}

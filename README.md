@@ -52,6 +52,8 @@ The first matching row shows first, so add new papers and talks at the top.
 
 Drop photos into a folder in `images/photos/` and they appear on that page. The file name becomes the caption: `Seining-on-the-Brandywine.jpg` shows as "Seining on the Brandywine". Shrink photos to about 1600 pixels wide first.
 
+For a longer caption or an AUP number, add a row to `data/photos.csv`. Photos that aren’t on the site yet are in `photo-archive/`.
+
 For a picture on a portfolio tile, put it in `images/photos/scicomm/` and type its file name in the `image` column of `data/scicomm.csv`.
 
 Photos in `images/photos/teaching/` show under "Teaching and coding" on the portfolio page.

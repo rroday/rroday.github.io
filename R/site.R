@@ -141,9 +141,15 @@ photos <- function(folder, skip = NULL) {
   f <- setdiff(f, skip)
   if (!length(f)) return(invisible())
   cap <- gsub("[-_]+", " ", tools::file_path_sans_ext(f))
+  # Captions and AUP numbers from data/photos.csv replace the file name
+  info <- read_table("photos"); i <- match(f, info$file)
+  cap <- ifelse(is.na(i) | info$caption[i] == "", cap, fmt(info$caption[i]))
+  aup <- ifelse(is.na(i), "", info$aup[i])
+  alt <- gsub("<[^>]+>", "", cap)
+  cap <- paste0(cap, ifelse(aup == "", "", paste0(". Fish handled under AUP ", aup)))
   show_html('<div class="photo-strip">',
             sprintf('<figure><img src="%simages/photos/%s/%s" alt="%s" loading="lazy"><figcaption>%s</figcaption></figure>',
-                    up(), folder, vapply(f, URLencode, ""), cap, cap), "</div>")
+                    up(), folder, vapply(f, URLencode, ""), alt, cap), "</div>")
 }
 
 # The first photo in a folder, shown large with no caption
