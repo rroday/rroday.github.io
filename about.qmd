@@ -28,10 +28,6 @@ I studied marine science and biology at the University of Delaware, and joined m
 
 I work mostly in R. I’m also a certified rescue diver.
 
-```{r}
-photos("fieldwork")
-```
-
 ## Get in touch
 
 Email me at [rroday@udel.edu](mailto:rroday@udel.edu).
