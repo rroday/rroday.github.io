@@ -1,5 +1,5 @@
 @font-face{font-family:Upright;src:url(fonts/cormorant-upright.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:Fleur;src:url(fonts/fleur-de-leah.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Almendra;font-weight:700;src:url(fonts/almendra.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Alegreya;src:url(fonts/alegreya-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Alegreya;src:url(fonts/alegreya-sans-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--ink:#1f3a6b;--soft:#4a6791;--blue:#2f6fb8;--pale:#e8f3fd;--line:#c9deef;--robe:#f59a54;--rust:#b04e12;color-scheme:light}
@@ -14,10 +14,10 @@ h1,h2,h3,.num{font-family:Upright,serif;font-weight:600;line-height:1.05;margin:
 p{margin:0 0 .6rem}
 .page{max-width:68rem;margin:auto;padding:calc(1rem + env(safe-area-inset-top)) 1rem 0}
 header{text-align:center}
-h1{font:400 clamp(4rem,20vw,5.6rem)/1 Fleur,cursive;color:var(--blue);padding:.1em 0 0}
+h1{font:700 clamp(3.4rem,17vw,4.8rem)/1 Almendra,serif;color:var(--ink);padding:.12em 0 .05em}
 .who p{margin:0;color:var(--soft)}
 .stage{position:relative;max-width:25rem;margin:.75rem auto 0}
-.stage canvas{display:block;width:100%;aspect-ratio:4/5}
+.stage canvas{display:block;width:100%;aspect-ratio:400/470}
 #beads button{position:absolute;width:2.75rem;height:2.75rem;margin:-1.375rem;padding:0;border:0;background:none;border-radius:50%}
 #beads button::after{content:"";display:block;width:var(--b,1.6rem);height:var(--b,1.6rem);margin:auto;border-radius:50%;background:#fff;border:2px solid #9fc0dd;transition:background .25s,border-color .25s}
 #beads .lit::after{background:radial-gradient(circle at 35% 30%,#ffd9b5,#f59a54 60%,#e2742a);border-color:#fff;box-shadow:0 0 0 1.5px #ee8a42}
@@ -84,7 +84,7 @@ ol{padding-left:1.3rem}ol li{margin-bottom:.5rem}
  header{position:sticky;top:1rem;align-self:start}
  nav{position:static;background:none;border-bottom:2px solid var(--line);padding:0}
  #tray{bottom:1.2rem}body{padding-bottom:8rem}
- h1{font-size:5.4rem}
+ h1{font-size:4.7rem}
 }
 body::before,body::after{content:"";position:absolute;z-index:-1;top:0;width:min(34vw,13rem);aspect-ratio:1;background:url(flora.svg) center/contain no-repeat;opacity:.8;pointer-events:none}
 body{position:relative;overflow-x:clip}

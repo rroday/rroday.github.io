@@ -2,7 +2,7 @@
 /* Elora's starting sheet and the monk rules (2014 Player's Handbook, Way of the Astral Self).
    After the first visit, her saved sheet wins; DEFAULTS only fills in what is missing. */
 const DEFAULTS = {
-  rev: 2,
+  rev: 3,
   name: "Elora Adna", kin: "Half-elf", level: 7,
   str: 15, dex: 18, con: 14, int: 16, wis: 16, cha: 13,
   hpMax: 50, hp: 50, temp: 0, ki: 7, hd: 7, deathS: 0, deathF: 0,
@@ -22,7 +22,7 @@ const DEFAULTS = {
   people: "The landlady of the tavern she lives above, and the landlady's cat\nThe little half-elf girl in the village she brings food to\nKrast Fischer: a client who has sent goons after her twice",
   personality: "Brutally honest and somewhat taciturn. Stubborn, slow to trust, and will not be underpaid.",
   ideals: "Money and family",
-  bonds: "Lucy, short for Lucifer, her phoenix. She would die for him.",
+  bonds: "",
   flaws: "Missing her left arm. Open to attacks from that side.",
   fears: "Falling into holes, dark tunnels, and dying alone",
   goals: "Find her parents\nTake down the circus, or the thieves who sold her to it",

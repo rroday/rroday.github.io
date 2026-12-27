@@ -25,6 +25,7 @@ function clean(d) {
       .map(w => ({ id: w.id, name: String(w.name || ""), die: String(w.die || "monk"), bonus: Number(w.bonus) || 0, about: String(w.about || "") })); }
     else if (typeof v === typeof def && (typeof v !== "number" || Number.isFinite(v))) out[k] = v;
   }
+  if (!(d.rev >= 3)) { out.rev = 3; if (out.bonds.startsWith("Lucy, short for Lucifer")) out.bonds = ""; }
   out.level = Math.min(20, Math.max(1, Math.round(out.level)));
   return out;
 }
@@ -189,7 +190,7 @@ function head() {
     const lit = i < S.ki, a = c.kiMax < 2 ? 0 : -118 + 236 * i / (c.kiMax - 1), r = a * Math.PI / 180;
     const b = btn("", () => { const n = i < S.ki ? S.ki - 1 : S.ki + 1; set({ ki: n }); $("beads").children[Math.min(i, c.kiMax - 1)].focus({ preventScroll: true }); }, lit ? "lit" : "");
     b.setAttribute("aria-label", lit ? "Spend 1 ki" : "Get 1 ki back");
-    b.style.cssText = `left:${(200 + 172 * Math.sin(r)) / 4}%;top:${(200 - 172 * Math.cos(r)) / 5}%;--b:${c.kiMax > 12 ? 1.15 : 1.7}rem` + (c.kiMax > 12 ? ";width:2rem;margin-left:-1rem" : "");
+    b.style.cssText = `left:${(200 + 172 * Math.sin(r)) / 4}%;top:${(200 - 172 * Math.cos(r)) / 4.7}%;--b:${c.kiMax > 12 ? 1.15 : 1.7}rem` + (c.kiMax > 12 ? ";width:2rem;margin-left:-1rem" : "");
     $("beads").append(b);
   }
   $("kiNow").textContent = `${S.ki} of ${c.kiMax} ki, ${S.staff} of 10 staff charges`;
