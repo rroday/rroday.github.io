@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="house">
@@ -38,6 +38,7 @@
     <label>Group by <select id="view"><option value="priority">Priority</option><option value="genre">Genre</option><option value="director">Director</option><option value="camera">Cinematographer</option><option value="decade">Decade</option></select></label>
     <label>Show <select id="show"><option value="all">Everything</option><option value="todo">Not seen yet</option><option value="seen">Seen</option></select></label>
   </div>
+  <div class="legend" id="legend" role="group" aria-label="Ticket colors by genre. Tap one to show only that genre."></div>
   <div id="list"></div>
 
   </div>
@@ -75,6 +76,6 @@
 </dialog>
 <script src="movies.js?v=2"></script>
 <script src="reel.js?v=2"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

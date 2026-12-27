@@ -2,7 +2,7 @@
 @font-face{font-family:"League Gothic";src:url(fonts/league-gothic.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Rokkitt;src:url(fonts/rokkitt.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--velvet:#4d101c;--deep:#2f0a12;--brass:#dba643;--bulb:#ffe9ad;--board:#fff6dc;--ink:#231113;--text:#f8e6d2;
- --gold:#f2c665;--salmon:#f2aa90;--pink:#f3bcc6;--buff:#efdcb4;--mint:#b9d6ac;--lilac:#d3bee0;--kraft:#d8b690;--sage:#d6d68e;--coral:#f5a19c}
+ --gold:#f7cf4a;--salmon:#f7a154;--pink:#f9b8d4;--buff:#fbf0d9;--mint:#a8d583;--lilac:#c6aeea;--kraft:#c39a73;--sage:#86d0c6;--coral:#f0767c}
 *{box-sizing:border-box}
 html{background:var(--deep);-webkit-text-size-adjust:100%;scroll-padding-top:4rem}
 body{margin:0;overflow-x:clip;color:var(--text);font:400 1.125rem/1.4 Rokkitt,Rockwell,Georgia,serif;background:var(--velvet)}
@@ -128,3 +128,9 @@ dialog h2{margin:0 0 .8rem}
 .pairs div{border:2px dashed #a8705f;border-radius:4px;padding:.7rem .8rem}
 .pairs div.open{border:2px solid var(--brass);background:var(--board);color:var(--ink)}
 .pairs b,.pairs span{display:block}
+
+/* color key */
+.legend{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.legend button{background:var(--c);color:var(--ink);border:3px solid transparent;border-radius:4px;min-height:40px;padding:.1rem .6rem;font-size:1.0625rem;font-weight:600}
+.legend button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--ink) inset}
+.legend:has([aria-pressed="true"]) button[aria-pressed="false"]{opacity:.55}

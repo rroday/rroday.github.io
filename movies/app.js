@@ -135,14 +135,26 @@ function fill(more, m) {
   } }));
 }
 
-let sections = [];
+let sections = [], only = "";
+// The color key. Tapping a genre shows only that genre; tapping it again shows everything.
+function legend() {
+  const genres = [...new Map(BASE.map(b => [b.group, b.color]))].sort((a, b) => a[0].localeCompare(b[0]));
+  $("legend").textContent = "";
+  $("legend").append(...genres.map(([name, color]) => {
+    const b = el("button", { type: "button", textContent: name, onclick: () => {
+      only = only === name ? "" : name; legend(); draw();
+      $("legend").querySelector('[aria-pressed="true"]')?.focus();
+    } });
+    b.style.setProperty("--c", `var(--${color})`); b.setAttribute("aria-pressed", String(only === name)); return b;
+  }));
+}
 function counts() { for (const s of sections) s.out.textContent = `${s.movies.filter(seenOn).length} of ${s.movies.length}`; }
 function draw() {
   const view = $("view").value, show = $("show").value;
   const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const q = fold($("q").value.trim());
   const movies = all().filter(m => (show === "all" || (show === "seen") === !!seenOn(m)) &&
-    (!q || fold(`${m.title} ${m.director} ${m.camera}`).includes(q)));
+    (!q || fold(`${m.title} ${m.director} ${m.camera}`).includes(q)) && (!only || m.group === only));
   const list = $("list"); list.textContent = ""; sections = [];
   const section = (name, ms) => {
     const out = el("small"); sections.push({ out, movies: ms });
@@ -251,7 +263,7 @@ function addMovie(found) {
   const there = all().find(x => same(x, m));
   if (there) { $("found").textContent = `${there.title} is already on your list.`; return; }
   state.added.push({ id: `${m.title} (${m.year || "no year"})`, ...m });
-  save(); $("findForm").reset(); $("q").value = ""; $("show").value = "all"; draw(); warn();
+  save(); $("findForm").reset(); $("q").value = ""; $("show").value = "all"; only = ""; legend(); draw(); warn();
   $("found").textContent = `Added ${m.title}${m.scare ? ". Heads up, it is listed as horror" : ""}. It is under "Added by you".`;
 }
 
@@ -302,6 +314,7 @@ for (const [id, hash] of [["tabList", ""], ["tabReel", "#reel"]])
   $(id).onclick = e => { e.preventDefault(); history.replaceState(null, "", hash || location.pathname); tab(); };
 addEventListener("hashchange", tab);
 addEventListener("resize", marquee);
+legend();
 draw();
 tab();
 if (document.fonts) document.fonts.ready.then(marquee);
