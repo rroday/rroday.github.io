@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Kittiwake Picture House</title>
+<meta name="description" content="A running movie watchlist.">
+<!-- Keeps this page out of Google results. Anyone with the address can still open it. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2f0a12">
+<meta name="apple-mobile-web-app-title" content="Kittiwake">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="house">
+  <svg class="bird" viewBox="0 0 220 100" aria-hidden="true"><path d="M118 52C132 22 166 8 208 22C178 28 158 44 140 66Z" fill="#c9b8b0"/><path d="M208 22C198 18 188 15 178 15C182 20 186 24 187 28Z" fill="#1d1012"/><path d="M54 56C66 42 92 42 124 52C146 58 164 64 182 62C176 68 172 74 176 82C150 80 124 82 96 78C74 76 60 68 54 56Z" fill="#fffaf0"/><path d="M124 56C100 24 56 6 10 18C44 24 64 42 84 64C98 74 122 70 124 56Z" fill="#dccdc4"/><path d="M10 18C20 15 30 14 40 15C36 20 33 24 32 28Z" fill="#1d1012"/><circle cx="66" cy="54" r="13" fill="#fffaf0"/><path d="M55 54L42 60L56 62Z" fill="#f0b94f"/><circle cx="62" cy="52" r="2.2" fill="#1d1012"/></svg>
+  <h1>The Kittiwake <span>Picture House</span></h1>
+  <div class="marquee" id="marquee">
+    <div class="board" aria-live="polite">
+      <p id="line1"></p><p id="line2"></p><p id="line3"></p>
+    </div>
+  </div>
+  <button class="brass" id="pickBtn" type="button">Pick tonight's movie</button>
+</header>
+
+<main>
+  <div class="controls">
+    <label class="search"><span class="sr">Search by title, director, or cinematographer</span>
+      <input id="q" type="search" placeholder="Search title or director" autocomplete="off"></label>
+    <label>Group by <select id="view"><option value="priority">Priority</option><option value="director">Director</option><option value="camera">Cinematographer</option><option value="decade">Decade</option></select></label>
+    <label>Show <select id="show"><option value="all">Everything</option><option value="todo">Not seen yet</option><option value="seen">Seen</option></select></label>
+  </div>
+  <div id="list"></div>
+
+  <section class="office">
+    <h2>Box office</h2>
+    <details>
+      <summary>Add a movie</summary>
+      <form id="addForm">
+        <label>Title <input name="t" required maxlength="120"></label>
+        <label>Year <input name="y" required inputmode="numeric" pattern="(18|19|20)[0-9]{2}" title="A four-digit year"></label>
+        <label>Length in minutes <input name="m" inputmode="numeric" pattern="[0-9]{1,3}" title="A number of minutes"></label>
+        <label>Director <input name="d" maxlength="120"></label>
+        <button class="brass" type="submit">Add movie</button>
+      </form>
+    </details>
+    <details>
+      <summary>Back up or move your checkmarks</summary>
+      <p>Checkmarks and notes are saved on this device only. To move them to another one, copy the backup here, then paste it there and restore.</p>
+      <button class="brass" id="copy" type="button">Copy backup</button>
+      <label>Paste a backup <textarea id="paste" rows="3"></textarea></label>
+      <button class="brass" id="restore" type="button">Restore backup</button>
+      <p id="msg" role="status"></p>
+    </details>
+  </section>
+</main>
+
+<dialog id="picker" aria-labelledby="pickTitle">
+  <h2 id="pickTitle">Tonight's feature</h2>
+  <div class="opts">
+    <label>I have <select id="maxT"><option value="999">All night</option><option value="150">2½ hours</option><option value="120">2 hours</option><option value="100">1 h 40 min</option></select></label>
+    <label class="tick"><input type="checkbox" id="noScare" checked> Skip the scary ones</label>
+  </div>
+  <div id="pick" aria-live="polite"></div>
+  <div class="row"><button class="brass" id="again" type="button">Pick another</button><button class="plain" id="close" type="button">Close</button></div>
+</dialog>
+<script src="movies.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+"use strict";
+const $ = id => document.getElementById(id);
+const KEY = "kittiwake-picture-house";
+
+/* ---------- saved on this device ---------- */
+const blank = () => ({ seen: {}, notes: {}, added: [] });
+let canSave = true, state = blank();
+const isObj = v => !!v && typeof v === "object" && !Array.isArray(v);
+
+// Keeps only the parts of saved data that have the right shape.
+function clean(d) {
+  const out = blank();
+  if (!isObj(d)) return out;
+  if (isObj(d.seen)) for (const [k, v] of Object.entries(d.seen))
+    if (typeof v === "string" || typeof v === "boolean") out.seen[k] = v;
+  if (isObj(d.notes)) for (const [k, v] of Object.entries(d.notes))
+    if (typeof v === "string") out.notes[k] = v;
+  if (Array.isArray(d.added)) out.added = d.added
+    .filter(m => isObj(m) && typeof m.id === "string" && typeof m.title === "string" && Number.isFinite(m.year))
+    .map(m => ({ id: m.id, title: m.title, year: m.year, mins: Number(m.mins) || 0, director: String(m.director || "") }));
+  return out;
+}
+try { state = clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { /* first visit */ }
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); canSave = true; }
+  catch (e) { canSave = false; }
+}
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+/* ---------- the list ---------- */
+const toMins = s => { const m = s.match(/(?:(\d+)h)?\s*(?:(\d+)m)?/); return (+m[1] || 0) * 60 + (+m[2] || 0); };
+const showMins = n => n ? [Math.floor(n / 60) && Math.floor(n / 60) + "h", n % 60 && n % 60 + "m"].filter(Boolean).join(" ") : "";
+const BASE = [];
+{
+  let tier = "", group = "", color = "gold";
+  for (const line of MOVIE_LIST.split("\n").map(l => l.trim()).filter(Boolean)) {
+    if (line.startsWith("## ")) { tier = line.slice(3); continue; }
+    if (line.startsWith("# ")) { [group, color] = line.slice(2).split("|").map(s => s.trim()); continue; }
+    const [title, year, len, director, camera, look, stream, scare] = line.split("|").map(s => s.trim());
+    BASE.push({ id: `${title} (${year})`, title, year: +year, mins: toMins(len), director, camera, look, stream, scare,
+      tier, group, color, rewatch: tier === "Worth a rewatch" });
+  }
+}
+const all = () => BASE.concat(state.added.map(m => ({ ...m, camera: "", look: "", stream: "", scare: "",
+  tier: "Added by you", group: "Your additions", color: "salmon", rewatch: false, mine: true })));
+const seenOn = m => m.id in state.seen ? state.seen[m.id] : (!m.rewatch && ALREADY_SEEN.includes(m.title));
+
+/* ---------- drawing ---------- */
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const day = iso => new Date(iso + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const stubText = m => { const s = seenOn(m); return !s ? (m.rewatch ? "Rewatch" : "Admit one") : typeof s === "string" ? "Seen " + day(s) : "Seen"; };
+
+function fit(p, text) {
+  p.textContent = text; p.style.fontSize = "";
+  const box = p.clientWidth;
+  if (p.scrollWidth > box) p.style.fontSize = 2.5 * box / p.scrollWidth * .97 + "rem";
+}
+function marquee() {
+  const main = all().filter(m => !m.rewatch), seen = main.filter(seenOn);
+  const last = all().filter(m => typeof seenOn(m) === "string")
+    .sort((a, b) => seenOn(a) < seenOn(b) ? 1 : -1)[0];
+  const latest = all().find(m => m.id === lastTap && seenOn(m)) || last;
+  fit($("line1"), "Now showing");
+  fit($("line2"), `${seen.length} of ${main.length} seen`);
+  fit($("line3"), latest ? "Latest: " + latest.title : "Doors open 2027");
+}
+let lastTap = null;
+
+function ticket(m) {
+  const li = el("li", { className: "ticket" + (seenOn(m) ? " done" : "") });
+  li.style.setProperty("--c", `var(--${m.color})`);
+  const face = el("button", { className: "face", type: "button" },
+    el("b", { textContent: m.title }),
+    el("span", { textContent: [m.year, showMins(m.mins)].filter(Boolean).join(", ") + (m.director ? ". " + m.director : "") }));
+  if (m.scare) face.append(el("span", { className: "scare", textContent: "Not alone at night" }));
+  const more = el("div", { className: "more", hidden: true });
+  face.setAttribute("aria-expanded", "false");
+  face.onclick = () => {
+    if (!more.childNodes.length) fill(more, m);
+    more.hidden = !more.hidden;
+    face.setAttribute("aria-expanded", String(!more.hidden));
+  };
+  const box = el("input", { type: "checkbox", checked: !!seenOn(m) });
+  box.setAttribute("aria-label", `Seen ${m.title}`);
+  const word = el("span", { textContent: stubText(m) });
+  box.onchange = () => {
+    const d = new Date(), p = n => String(n).padStart(2, "0");
+    state.seen[m.id] = box.checked ? `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}` : false;
+    save();
+    li.classList.toggle("done", box.checked);
+    word.textContent = stubText(m);
+    lastTap = box.checked ? m.id : null;
+    marquee(); counts(); warn();
+    if (box.checked) { const q = $("marquee"); q.classList.remove("lit"); void q.offsetWidth; q.classList.add("lit"); }
+  };
+  li.append(el("div", { className: "body" }, face, more), el("label", { className: "stub" }, box, word));
+  return li;
+}
+function fill(more, m) {
+  if (m.look) more.append(el("p", { textContent: m.look }));
+  if (m.camera) more.append(el("p", { textContent: "Shot by " + m.camera + "." }));
+  if (m.scare) more.append(el("p", { textContent: "Heads up: " + m.scare.charAt(0).toLowerCase() + m.scare.slice(1) + "." }));
+  if (m.stream) more.append(el("p", { textContent: "Might be on " + m.stream + " in Norway. Check first." }));
+  const note = el("textarea", { rows: 2, value: state.notes[m.id] || "" });
+  note.oninput = () => { if (note.value) state.notes[m.id] = note.value; else delete state.notes[m.id]; save(); warn(); };
+  more.append(el("label", {}, "What I noticed", note));
+  if (m.mine) more.append(el("button", { className: "rm", type: "button", textContent: "Remove this movie", onclick: () => {
+    if (!confirm(`Remove ${m.title} from the list?`)) return;
+    state.added = state.added.filter(a => a.id !== m.id); delete state.seen[m.id]; delete state.notes[m.id]; save(); draw();
+  } }));
+}
+
+let sections = [];
+function counts() { for (const s of sections) s.out.textContent = `${s.movies.filter(seenOn).length} of ${s.movies.length}`; }
+function draw() {
+  const view = $("view").value, show = $("show").value;
+  const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const q = fold($("q").value.trim());
+  const movies = all().filter(m => (show === "all" || (show === "seen") === !!seenOn(m)) &&
+    (!q || fold(`${m.title} ${m.director} ${m.camera}`).includes(q)));
+  const list = $("list"); list.textContent = ""; sections = [];
+  const section = (name, ms) => {
+    const out = el("small"); sections.push({ out, movies: ms });
+    list.append(el("h3", {}, name, out), el("ul", {}, ...ms.map(ticket)));
+  };
+  const byKey = f => movies.reduce((g, m) => { const k = f(m); if (!g.has(k)) g.set(k, []); g.get(k).push(m); return g; }, new Map());
+  if (view === "priority") {
+    for (const [tier, ms] of byKey(m => m.tier)) {
+      list.append(el("h2", { textContent: tier }));
+      const g = new Map(); ms.forEach(m => g.set(m.group, [...(g.get(m.group) || []), m]));
+      g.forEach((v, k) => section(k, v));
+    }
+  } else if (view === "decade") {
+    [...byKey(m => Math.floor(m.year / 10) * 10)].sort((a, b) => a[0] - b[0])
+      .forEach(([d, ms]) => section(d + "s", ms.sort((a, b) => a.year - b.year)));
+  } else {
+    const f = view === "director" ? "director" : "camera", one = [];
+    [...byKey(m => m[f] || "Not listed")].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+      .forEach(([k, ms]) => ms.length > 1 ? section(k, ms.sort((a, b) => a.year - b.year)) : one.push(...ms));
+    if (one.length) section("One movie each", one.sort((a, b) => a.title.localeCompare(b.title)));
+  }
+  if (!movies.length) list.append(el("p", { className: "empty", textContent: q ? "No movie matches that search. You can add one in the box office below." : "Nothing here yet. Tear a ticket and it will show up." }));
+  counts(); marquee();
+}
+
+/* ---------- pick for me ---------- */
+let lastPick = null;
+function pick() {
+  const max = +$("maxT").value, out = $("pick"); out.textContent = "";
+  const pool = all().filter(m => !m.rewatch && !seenOn(m) && (m.mins || 0) <= max && !($("noScare").checked && m.scare));
+  const fresh = pool.filter(m => m.id !== lastPick), from = fresh.length ? fresh : pool;
+  if (!from.length) { out.append(el("p", { textContent: "Nothing left that fits. Give yourself more time or allow the scary ones." })); return; }
+  const m = from[Math.floor(Math.random() * from.length)]; lastPick = m.id;
+  const card = el("div", { className: "card" }, el("b", { textContent: m.title }),
+    el("p", { textContent: [m.year, showMins(m.mins)].filter(Boolean).join(", ") + (m.director ? ". " + m.director : "") }));
+  if (m.look) card.append(el("p", { textContent: m.look }));
+  if (m.scare) card.append(el("p", { textContent: "Heads up: " + m.scare.charAt(0).toLowerCase() + m.scare.slice(1) + "." }));
+  card.style.setProperty("--c", `var(--${m.color})`);
+  out.append(card);
+}
+$("pickBtn").onclick = () => { pick(); $("picker").showModal(); };
+$("again").onclick = $("maxT").onchange = $("noScare").onchange = pick;
+$("close").onclick = () => $("picker").close();
+$("picker").onclick = e => { if (e.target === $("picker")) $("picker").close(); };
+
+/* ---------- box office ---------- */
+const say = t => { $("msg").textContent = t; };
+function warn() { if (!canSave) say("This browser is blocking storage, so checkmarks will not be kept. Turn off private browsing and reload."); }
+$("addForm").onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target), title = f.get("t").trim(), year = +f.get("y");
+  if (!title) return;
+  const id = `${title} (${year})`;
+  if (all().some(m => m.id.toLowerCase() === id.toLowerCase())) { alert(`${title} is already on the list.`); return; }
+  state.added.push({ id, title, year, mins: +f.get("m") || 0, director: f.get("d").trim() });
+  save(); e.target.reset(); $("q").value = ""; $("show").value = "all"; draw();
+  const t = [...document.querySelectorAll(".face b")].find(b => b.textContent === title);
+  if (t) t.scrollIntoView({ block: "center" });
+};
+$("copy").onclick = async () => {
+  const text = JSON.stringify(state);
+  try { await navigator.clipboard.writeText(text); say("Backup copied. Paste it somewhere safe, like your notes app."); }
+  catch (e) { $("paste").value = text; $("paste").select(); say("Copy the text in the box above."); }
+};
+$("restore").onclick = () => {
+  let d; try { d = JSON.parse($("paste").value); } catch (e) { d = null; }
+  if (!isObj(d) || !isObj(d.seen)) { say("That is not a complete backup. Copy it again and paste all of it."); return; }
+  if (!confirm("Replace the checkmarks and notes on this device with the backup?")) return;
+  state = clean(d); save(); lastTap = null; $("paste").value = ""; draw(); say("Backup restored."); warn();
+};
+
+let timer; $("q").oninput = () => { clearTimeout(timer); timer = setTimeout(draw, 120); };
+$("view").onchange = $("show").onchange = draw;
+addEventListener("resize", marquee);
+draw();
+if (document.fonts) document.fonts.ready.then(marquee);
