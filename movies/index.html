@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="house">
@@ -27,25 +27,31 @@
 </header>
 
 <main>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#list" id="tabList">Watchlist</a>
+    <a href="#reel" id="tabReel">Your reel</a>
+  </nav>
+  <div id="watch">
   <div class="controls">
     <label class="search"><span class="sr">Search by title, director, or cinematographer</span>
       <input id="q" type="search" placeholder="Search title or director" autocomplete="off"></label>
-    <label>Group by <select id="view"><option value="priority">Priority</option><option value="director">Director</option><option value="camera">Cinematographer</option><option value="decade">Decade</option></select></label>
+    <label>Group by <select id="view"><option value="priority">Priority</option><option value="genre">Genre</option><option value="director">Director</option><option value="camera">Cinematographer</option><option value="decade">Decade</option></select></label>
     <label>Show <select id="show"><option value="all">Everything</option><option value="todo">Not seen yet</option><option value="seen">Seen</option></select></label>
   </div>
   <div id="list"></div>
 
+  </div>
+  <div id="reel" hidden></div>
+
   <section class="office">
     <h2>Box office</h2>
-    <details>
+    <details id="addBox">
       <summary>Add a movie</summary>
-      <form id="addForm">
-        <label>Title <input name="t" required maxlength="120"></label>
-        <label>Year <input name="y" required inputmode="numeric" pattern="(18|19|20)[0-9]{2}" title="A four-digit year"></label>
-        <label>Length in minutes <input name="m" inputmode="numeric" pattern="[0-9]{1,3}" title="A number of minutes"></label>
-        <label>Director <input name="d" maxlength="120"></label>
-        <button class="brass" type="submit">Add movie</button>
+      <form id="findForm" role="search">
+        <label>Movie title <input id="findQ" type="search" required maxlength="120" autocomplete="off" enterkeyhint="search"></label>
+        <button class="brass" type="submit">Find it</button>
       </form>
+      <div id="found" aria-live="polite"></div>
     </details>
     <details>
       <summary>Back up or move your checkmarks</summary>
@@ -67,7 +73,8 @@
   <div id="pick" aria-live="polite"></div>
   <div class="row"><button class="brass" id="again" type="button">Pick another</button><button class="plain" id="close" type="button">Close</button></div>
 </dialog>
-<script src="movies.js"></script>
-<script src="app.js"></script>
+<script src="movies.js?v=2"></script>
+<script src="reel.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

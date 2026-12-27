@@ -74,4 +74,5 @@ Young Serif and Figtree, both under the SIL Open Font License, are stored in `fo
 
 The `movies` folder is its own small site at https://rroday.github.io/movies/. Nothing on the main site links to it.
 To add or change movies for good, edit `movies/movies.js`: one movie per line, in the format explained at the top of that file.
+The "Add a movie" box looks films up on Wikidata; movies added that way are saved in the browser.
 Checkmarks and notes are saved in the browser, not in this repository.
