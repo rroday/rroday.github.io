@@ -2,9 +2,10 @@
 /* Elora's starting sheet and the monk rules (2014 Player's Handbook, Way of the Astral Self).
    After the first visit, her saved sheet wins; DEFAULTS only fills in what is missing. */
 const DEFAULTS = {
-  name: "Elora Adna", kin: "Half-elf", level: 5,
+  rev: 2,
+  name: "Elora Adna", kin: "Half-elf", level: 7,
   str: 15, dex: 18, con: 14, int: 16, wis: 16, cha: 13,
-  hpMax: 36, hp: 36, temp: 0, ki: 5, hd: 5, deathS: 0, deathF: 0,
+  hpMax: 50, hp: 50, temp: 0, ki: 7, hd: 7, deathS: 0, deathF: 0,
   acBonus: 0, attackBonus: 0, saveBonus: 0, speedBonus: 0,
   arms: false, bless: false, inspired: false,
   profs: ["Athletics", "Acrobatics", "Religion", "Survival"],
@@ -13,7 +14,7 @@ const DEFAULTS = {
     { id: "darts", name: "Darts", die: "1d4", bonus: 0, about: "Thrown 20/60 ft. She carries 7." },
     { id: "staff", name: "Staff of Flowers", die: "monk", bonus: 0, about: "Counts as a quarterstaff, so it is a monk weapon." }
   ],
-  staff: 10,
+  staff: 10, flowers: "",
   gold: "26.1", valuables: "Jewels worth 5 gold",
   pack: "Bag of Holding (up to 500 lb, 64 cubic ft)\nStaff of Flowers (10 charges)\nDagger\n7 darts\nHer mother's string bracelet, braided into her hair",
   languages: "Common, Elvish, Dwarvish",

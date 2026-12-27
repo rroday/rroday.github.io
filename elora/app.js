@@ -11,6 +11,11 @@ const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2
 function clean(d) {
   const out = copyOf(DEFAULTS);
   if (!isObj(d)) return out;
+  // The first version of this page started her at level 5. Bring those copies up to 7.
+  if (!(d.rev >= 2)) {
+    d = { ...d, rev: 2 };
+    if (d.level === 5) { const up = k => (Number.isFinite(d[k]) ? d[k] : 0); d.level = 7; d.hp = up("hp") + 14; d.hpMax = up("hpMax") + 14; d.ki = Math.min(7, up("ki") + 2); d.hd = Math.min(7, up("hd") + 2); }
+  }
   for (const k of Object.keys(DEFAULTS)) {
     const v = d[k], def = DEFAULTS[k];
     if (k === "profs") { if (Array.isArray(v)) out.profs = v.filter(x => typeof x === "string"); }
@@ -164,24 +169,34 @@ function spend(n, then = {}) {
   if (S.ki < n) { show(S.ki, "Not enough ki", "It comes back after a short or long rest."); return false; }
   set({ ki: S.ki - n, ...then }); return true;
 }
+// A flower in a color that is not on the staff yet.
+function grow() {
+  const n = S.staff - 1; if (n < 0) return;
+  const old = S.flowers.split(";").filter(Boolean), used = old.map(f => f.split(",")[0]);
+  const free = Elora.colors.filter(c => !used.includes(c)), color = (free.length ? free : Elora.colors)[d(free.length || Elora.colors.length) - 1];
+  set({ staff: n, flowers: [...old, color + "," + (d(3) - 1)].slice(-10).join(";") }); toStage(); Elora.bloom();
+  if (n) show(n, `A ${color} flower blooms`, `${n} staff charges left`); else { const r = d(20); show(r, `A ${color} flower, and the last charge`, r === 1 ? "The staff turns into petals and is gone." : "The staff survives."); }
+}
+const toStage = () => { if (innerWidth < 960) $("stage").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
 function burst() { const c = calc(); dice(`Force, DC ${c.dc} Dexterity save`, `2d${c.die}`, 0); }
 
 function head() {
   const c = calc();
   $("name").textContent = S.name; $("sub").textContent = `${S.kin} monk, level ${S.level}. Way of the Astral Self`; document.title = S.name;
-  $("stage").classList.toggle("awake", S.arms);
+  Elora.set({ arms: S.arms, flowers: S.flowers });
   $("beads").textContent = "";
   for (let i = 0; i < c.kiMax; i++) {
     const lit = i < S.ki, a = c.kiMax < 2 ? 0 : -118 + 236 * i / (c.kiMax - 1), r = a * Math.PI / 180;
     const b = btn("", () => { const n = i < S.ki ? S.ki - 1 : S.ki + 1; set({ ki: n }); $("beads").children[Math.min(i, c.kiMax - 1)].focus({ preventScroll: true }); }, lit ? "lit" : "");
     b.setAttribute("aria-label", lit ? "Spend 1 ki" : "Get 1 ki back");
-    b.style.cssText = `left:${(200 + 172 * Math.sin(r)) / 4}%;top:${(200 - 172 * Math.cos(r)) / 4.4}%;--b:${c.kiMax > 12 ? 1.15 : 1.7}rem` + (c.kiMax > 12 ? ";width:2rem;margin-left:-1rem" : "");
+    b.style.cssText = `left:${(200 + 172 * Math.sin(r)) / 4}%;top:${(200 - 172 * Math.cos(r)) / 5}%;--b:${c.kiMax > 12 ? 1.15 : 1.7}rem` + (c.kiMax > 12 ? ";width:2rem;margin-left:-1rem" : "");
     $("beads").append(b);
   }
-  $("kiNow").textContent = `${S.ki} of ${c.kiMax} ki`;
+  $("kiNow").textContent = `${S.ki} of ${c.kiMax} ki, ${S.staff} of 10 staff charges`;
   $("armsBtn").hidden = S.level < 3;
-  $("armsBtn").textContent = S.arms ? "Dismiss astral arms" : "Summon astral arms (1 ki)"; pressed($("armsBtn"), S.arms);
-  $("armsBtn").onclick = () => { if (S.arms) set({ arms: false }); else if (spend(1, { arms: true })) burst(); };
+  $("armsBtn").textContent = S.arms ? "Dismiss her arms" : "Summon arms (1 ki)"; pressed($("armsBtn"), S.arms);
+  $("armsBtn").onclick = () => { if (S.arms) set({ arms: false }); else if (spend(1, { arms: true })) { toStage(); Elora.swoop(); burst(); } };
+  $("flowerBtn").textContent = "Grow a flower"; $("flowerBtn").disabled = S.staff < 1; $("flowerBtn").onclick = grow;
   $("vitals").textContent = "";
   for (const [k, v] of [["Hit points", S.hp + (S.temp ? "+" + S.temp : "")], ["Armor class", c.ac], ["Speed", c.speed], ["Ki save DC", c.dc]])
     $("vitals").append(el("div", {}, el("dt", { textContent: k }), el("dd", { textContent: v })));
@@ -236,9 +251,8 @@ const VIEWS = {
         S.level >= 3 && el("li", {}, el("div", { className: "split" }, el("div", {}, el("h3", { textContent: "Deflect Missiles" }), para("Take this much off a ranged weapon hit.", "dim")), rollBtn("1d10" + plain(c.dex + S.level), "Roll Deflect Missiles", () => dice("Damage deflected", "1d10", c.dex + S.level)))),
         S.level >= 4 && el("li", {}, el("h3", { textContent: "Slow Fall" }), para(`Take ${S.level * 5} less falling damage.`, "dim")))),
       section("Staff of Flowers", para(`${S.staff} of 10 charges. Use an action to grow a flower of any kind.`),
-        el("div", { className: "row" }, btn("Grow a flower", () => { const n = S.staff - 1; set({ staff: n });
-          if (n) show(n, "A flower blooms", `${n} charges left`); else { const r = d(20); show(r, "That was the last charge", r === 1 ? "The staff turns into petals and is gone." : "The staff survives."); } }, "btn", { disabled: S.staff < 1 }),
-          btn("Dawn recharge", () => { const r = d(6) + 4, n = Math.min(10, S.staff + r); set({ staff: n }); show(n, "Staff of Flowers recharged", `1d6+4 gave ${r} charges`); }, "btn quiet"))),
+        el("div", { className: "row" }, btn("Grow a flower", grow, "btn", { disabled: S.staff < 1 }),
+          btn("Dawn recharge", () => { const r = d(6) + 4, n = Math.min(10, S.staff + r); set({ staff: n, flowers: n === 10 ? "" : S.flowers.split(";").slice(-(10 - n)).join(";") }); show(n, "Staff of Flowers recharged", `1d6+4 gave ${r} charges`); }, "btn quiet"))),
       section("Rest", para(`${S.hd} of ${S.level} hit dice left.`), el("div", { className: "row" },
         btn("Spend a hit die", () => { const r = Math.max(0, dice("Hit points healed", "1d8", c.con)); set({ hd: S.hd - 1, hp: Math.min(S.hpMax, S.hp + r) }); }, "btn quiet", { disabled: S.hd < 1 }),
         btn("Short rest", () => { set({ ki: c.kiMax, arms: false }); show(c.kiMax, "Short rest", "All ki is back."); }, "btn quiet"),
