@@ -8,6 +8,7 @@ project:
     - images/**
     - files/**
     - movies/**
+    - elora/**
 
 # Every page runs its R code fresh each time the site is built.
 execute:

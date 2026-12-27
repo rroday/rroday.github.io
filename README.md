@@ -76,3 +76,10 @@ The `movies` folder is its own small site at https://rroday.github.io/movies/. N
 To add or change movies for good, edit `movies/movies.js`: one movie per line, in the format explained at the top of that file.
 The "Add a movie" box looks films up on Wikidata; movies added that way are saved in the browser.
 Checkmarks and notes are saved in the browser, not in this repository.
+
+## Elora's character sheet (separate from the main site)
+
+The `elora` folder is its own small site at https://rroday.github.io/elora/. Nothing on the main site links to it.
+Change her stats, notes, and items on the page itself. `elora/rules.js` holds the starting sheet and the monk rules by level.
+Without a sync key, changes stay in the browser. With one, they save to a secret gist (`elora-adna.json`) on Rachel's GitHub, not in this repository.
+After changing a file in `elora`, raise its `?v=` number in `index.html` and `sw.js`, and the `elora-v` number in `sw.js`.
