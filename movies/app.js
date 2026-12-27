@@ -217,12 +217,21 @@ const GENRE_TESTS = [["Musicals", /musical/], ["Sci-fi", /science fiction|cyberp
 
 async function findMovies(text) {
   const films = ["Q11424", "Q24869", "Q202866", "Q29168811"].map(q => "P31=" + q).join("|");
-  const s = await wd({ action: "query", list: "search", srsearch: `${text} haswbstatement:${films}`, srlimit: "8" });
-  const ids = s.query.search.map(x => x.title);
+  // Ask twice (best text match, and most linked-to) so that well-known films are not missed.
+  const searches = await Promise.all(["relevance", "incoming_links_desc"].map(srsort =>
+    wd({ action: "query", list: "search", srsearch: `${text} haswbstatement:${films}`, srlimit: "15", srsort })));
+  const ids = [...new Set(searches.flatMap(s => s.query.search.map(x => x.title)))];
   if (!ids.length) return [];
-  const got = (await wd({ action: "wbgetentities", ids: ids.join("|"), props: "labels|claims|sitelinks", languages: "en|mul" })).entities;
-  const films2 = ids.map(i => got[i]).filter(e => e && label(e))
-    .sort((a, b) => Object.keys(b.sitelinks || {}).length - Object.keys(a.sitelinks || {}).length).slice(0, 5);
+  // Exact title first, then whichever film has the most Wikipedia articles.
+  const bare = t => norm(t.replace(/^(the|a) /i, ""));
+  const brief = (await wd({ action: "wbgetentities", ids: ids.join("|"), props: "labels|sitelinks", languages: "en|mul" })).entities;
+  const exact = e => (bare(label(e)) === bare(text) ? 1 : 0);
+  const fame = e => Object.keys(e.sitelinks || {}).length;
+  const best = ids.filter(i => brief[i] && label(brief[i]))
+    .sort((a, b) => exact(brief[b]) - exact(brief[a]) || fame(brief[b]) - fame(brief[a])).slice(0, 5);
+  if (!best.length) return [];
+  const got = (await wd({ action: "wbgetentities", ids: best.join("|"), props: "labels|claims", languages: "en|mul" })).entities;
+  const films2 = best.map(i => got[i]);
   const refs = [...new Set(films2.flatMap(e => ["P57", "P344", "P136"].flatMap(p => vals(e, p).map(v => v.id))))].slice(0, 50);
   const names = refs.length ? (await wd({ action: "wbgetentities", ids: refs.join("|"), props: "labels", languages: "en|mul" })).entities : {};
   const named = (e, p) => vals(e, p).map(v => label(names[v.id])).filter(Boolean);
